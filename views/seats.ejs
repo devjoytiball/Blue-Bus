@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Select Seats | BusGo</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body  data-schedule-id="<%= scheduleId %>"
+data-seat-price="<%= seats[0].fare%>">
+    <input
+    type="hidden"
+    id="seatPrice"
+    value="<%= seats[0].fare %>">
+
+<!-- Navbar -->
+
+<nav class="navbar navbar-dark bg-primary shadow">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold fs-3" href="/">
+            <i class="fa-solid fa-bus"></i>
+            Blue Bus
+        </a>
+
+    </div>
+
+</nav>
+
+
+<div class="container py-5">
+
+    <h2 class="text-center fw-bold mb-4">
+        Select Your Seats
+    </h2>
+
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-6">
+
+            <!-- Bus -->
+
+            <div class="bus-container shadow">
+
+                <div class="driver">
+
+                    <i class="fa-solid fa-steering-wheel"></i>
+
+                    Driver
+
+                </div>
+
+
+                <div class="seat-grid">
+
+                     <% seats.forEach(seat => { %>
+
+    <button
+    type="button"
+    class="seat
+        <%= seat.status === 'BOOKED' ? 'booked' :
+            seat.status === 'LOCKED' ? 'locked' :
+            'available' %>"
+    data-seat-id="<%= seat.seat_id %>"
+    data-seat-number="<%= seat.seat_number %>"
+
+    <% if (
+        seat.status === 'BOOKED' ||
+        seat.status === 'LOCKED'
+    ) { %>
+        disabled
+    <% } %>
+>
+    <i class="fa-solid fa-couch"></i>
+
+    <%= seat.seat_number %>
+
+</button>
+<% }) %>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- Legend -->
+
+            <div class="seat-legend mt-4">
+
+                <span>
+                    <i class="fa-solid fa-square available-box"></i>
+                    Available
+                </span>
+
+                <span>
+                    <i class="fa-solid fa-square selected-box"></i>
+                    Selected
+                </span>
+
+                <span>
+                    <i class="fa-solid fa-square booked-box"></i>
+                    Booked
+                </span>
+
+            </div>
+
+
+            <!-- Selected Seats -->
+
+            <div class="card shadow-sm mt-4">
+
+                <div class="card-body">
+
+                    <h5 class="fw-bold">
+                        Selected Seats
+                    </h5>
+
+                    <p id="selectedSeats">
+                        No seats selected
+                    </p>
+
+
+                    <div class="d-flex justify-content-between">
+
+                        <strong>
+                            Total:
+                        </strong>
+
+                        <strong id="totalAmount">
+                            ₹0
+                        </strong>
+
+                    </div>
+
+
+                    <button
+                        id="continueBtn"
+                        class="btn btn-primary w-100 mt-3"
+                        disabled>
+
+                        Continue
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const seats = document.querySelectorAll(".seat");
+
+const selectedSeats = [];
+
+const seatPrice = Number(
+    document.getElementById("seatPrice").value
+);
+
+const selectedText =
+    document.getElementById("selectedSeats");
+
+const totalAmount =
+    document.getElementById("totalAmount");
+
+const continueBtn =
+    document.getElementById("continueBtn");
+
+
+seats.forEach(seat => {
+
+    seat.addEventListener("click", () => {
+
+        const seatNumber =
+            seat.dataset.seatNumber;
+
+        const index =
+            selectedSeats.indexOf(seatNumber);
+
+
+        if (index === -1) {
+
+            selectedSeats.push(seatNumber);
+
+            seat.classList.remove("available");
+
+            seat.classList.add("selected");
+
+        } else {
+
+            selectedSeats.splice(index, 1);
+
+            seat.classList.remove("selected");
+
+            seat.classList.add("available");
+
+        }
+
+
+        updateBooking();
+
+    });
+
+});
+
+
+function updateBooking() {
+
+    if (selectedSeats.length === 0) {
+
+        selectedText.innerText =
+            "No seats selected";
+
+        totalAmount.innerText =
+            "₹0";
+
+        continueBtn.disabled = true;
+
+        return;
+
+    }
+
+
+    selectedText.innerText =
+        selectedSeats.join(", ");
+
+
+    const total =
+        selectedSeats.length * seatPrice;
+
+    totalAmount.innerText =
+        "₹" + total;
+
+
+    continueBtn.disabled = false;
+    continueBtn.onclick = async function () {
+
+    if (selectedSeats.length === 0) {
+
+        alert("Please select at least one seat.");
+
+        return;
+    }
+
+
+    const seatIds = [];
+
+    seats.forEach(seat => {
+
+        const seatNumber =
+            seat.dataset.seatNumber ||
+            seat.innerText.trim();
+
+        if (selectedSeats.includes(seatNumber)) {
+
+            seatIds.push(
+                seat.dataset.seatId
+            );
+
+        }
+
+    });
+
+
+    try {
+
+        const response = await fetch(
+            "/api/buses/lock-seats",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+
+                    scheduleId:
+                        "<%= scheduleId %>",
+
+                    seatIds: seatIds
+
+                })
+            }
+        );
+
+
+        const data =
+            await response.json();
+
+
+        if (!data.success) {
+
+            alert(data.message);
+
+            location.reload();
+
+            return;
+        }
+
+
+        const total =
+            selectedSeats.length *
+            seatPrice;
+
+
+        const seatList =
+            selectedSeats.join(",");
+
+
+        window.location.href =
+            `/api/buses/booking?scheduleId=<%= scheduleId %>&seats=${encodeURIComponent(seatList)}&total=${total}`;
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+        alert(
+            "Unable to lock seats. Please try again."
+        );
+
+    }
+
+};
+}
+
+
+</script>
+<script>
+
+setInterval(async () => {
+
+    try {
+
+        await fetch(
+            "/api/buses/release-expired-seats",
+            {
+                method: "POST"
+            }
+        );
+
+    } catch (error) {
+
+        console.log(
+            "Seat cleanup error:",
+            error
+        );
+
+    }
+
+}, 60000);
+
+</script>
+<script src="/js/main.js"></script>
+</body>
+
+</html>

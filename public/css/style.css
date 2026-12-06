@@ -1,0 +1,332 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+}
+
+/* Navbar */
+.navbar {
+    padding: 12px 0;
+}
+
+.navbar-brand {
+    letter-spacing: 1px;
+}
+
+/* Hero */
+.hero-section {
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #0d6efd, #084298);
+    padding: 70px 0;
+}
+
+.hero-section h1 {
+    line-height: 1.2;
+}
+
+.bus-icon {
+    font-size: 180px;
+    color: white;
+    opacity: 0.9;
+}
+
+/* Search */
+.search-section {
+    margin-top: -60px;
+    position: relative;
+    z-index: 2;
+}
+
+.booking-card {
+    background: white;
+    border-radius: 18px;
+    padding: 35px;
+}
+
+.form-control,
+.input-group-text {
+    height: 50px;
+}
+
+/* Features */
+.feature-card {
+    background: white;
+    padding: 35px 20px;
+    border-radius: 15px;
+    height: 100%;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+}
+
+.feature-icon {
+    font-size: 45px;
+    color: #0d6efd;
+}
+
+/* Footer */
+footer {
+    margin-top: 30px;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+
+    .hero-section {
+        text-align: center;
+        padding: 60px 20px;
+    }
+
+    .bus-icon {
+        font-size: 100px;
+        margin-top: 30px;
+    }
+
+    .search-section {
+        margin-top: -30px;
+        padding: 0 15px;
+    }
+}
+.bus-card {
+    border: none;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.bus-card:hover {
+    transform: translateY(-6px);
+}
+
+.bus-card .card-body {
+    padding: 25px;
+}
+/* =========================================
+   SEAT SELECTION
+========================================= */
+
+.bus-container {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    max-width: 450px;
+    margin: auto;
+}
+
+.driver {
+    background: #e9ecef;
+    border-radius: 10px;
+    padding: 12px;
+    text-align: right;
+    margin-bottom: 25px;
+    font-weight: bold;
+}
+
+.seat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.seat {
+    border: none;
+    border-radius: 8px;
+    padding: 12px 5px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.seat.available {
+    background: #d1e7dd;
+    color: #198754;
+}
+
+.seat.selected {
+    background: #0d6efd;
+    color: white;
+}
+
+.seat.booked {
+    background: #dc3545;
+    color: white;
+    cursor: not-allowed;
+}
+
+.seat.blocked {
+    background: #6c757d;
+    color: white;
+    cursor: not-allowed;
+}
+
+.seat-legend {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.available-box {
+    color: #198754;
+}
+
+.selected-box {
+    color: #0d6efd;
+}
+
+.booked-box {
+    color: #dc3545;
+}
+/* Seat Colors */
+
+.seat {
+    background-color: #198754 !important; /* Green - Available */
+    color: white !important;
+    border: none;
+    transition: 0.2s;
+}
+
+.seat.available {
+    background-color: #198754 !important;
+    color: white !important;
+}
+
+/* Selected seat */
+.seat.selected {
+    background-color: #0d6efd !important;
+    color: white !important;
+}
+
+/* Booked seat */
+.seat.booked {
+    background-color: #dc3545 !important;
+    color: white !important;
+    cursor: not-allowed;
+}
+
+/* Blocked seat */
+.seat.blocked {
+    background-color: #6c757d !important;
+    color: white !important;
+    cursor: not-allowed;
+}
+/* =========================
+   BUS SEAT COLORS
+========================= */
+
+.seat {
+    width: 85px;
+    height: 55px;
+    border: none;
+    border-radius: 10px;
+    margin: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+/* AVAILABLE - GREEN */
+.seat.available {
+    background-color: #198754 !important;
+    color: white !important;
+    cursor: pointer;
+}
+
+/* SELECTED - BLUE */
+.seat.selected {
+    background-color: #0d6efd !important;
+    color: white !important;
+    transform: scale(1.05);
+}
+
+/* BOOKED - RED */
+.seat.booked {
+    background-color: #dc3545 !important;
+    color: white !important;
+    cursor: not-allowed !important;
+    opacity: 1 !important;
+}
+
+/* LOCKED - ORANGE */
+.seat.locked {
+    background-color: #fd7e14 !important;
+    color: white !important;
+    cursor: not-allowed !important;
+    opacity: 1 !important;
+}
+
+/* BLOCKED - GRAY */
+.seat.blocked {
+    background-color: #6c757d !important;
+    color: white !important;
+    cursor: not-allowed !important;
+    opacity: 1 !important;
+}
+
+/* Hover only available seats */
+.seat.available:hover {
+    transform: translateY(-3px);
+}
+.seat.available {
+    background: #198754 !important;
+    color: white;
+}
+
+.seat.selected {
+    background: #0d6efd !important;
+    color: white;
+}
+
+.seat.locked {
+    background: #fd7e14 !important;
+    color: white;
+    cursor: not-allowed;
+}
+
+.seat.booked {
+    background: #dc3545 !important;
+    color: white;
+    cursor: not-allowed;
+}
+
+.seat.blocked {
+    background: #6c757d !important;
+    color: white;
+    cursor: not-allowed;
+}
+/* Blue Bus Image Slider */
+#busSlider {
+    margin: 20px auto;
+    max-width: 1200px;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+}
+
+.bus-slide-img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+}
+
+#busSlider .carousel-caption {
+    background: rgba(0, 0, 0, 0.55);
+    border-radius: 10px;
+    padding: 12px;
+}
+
+@media (max-width: 768px) {
+    .bus-slide-img {
+        height: 230px;
+    }
+
+    #busSlider .carousel-caption h3 {
+        font-size: 18px;
+    }
+
+    #busSlider .carousel-caption p {
+        font-size: 13px;
+    }
+}
